@@ -1,103 +1,145 @@
-import { useEffect } from 'react';
-import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
-import L from 'leaflet';
-import 'leaflet/dist/leaflet.css';
 import { Place, BANGALORE_CENTER, MoodType, getMoodConfig } from '@/data/mockPlaces';
-import { Star } from 'lucide-react';
-
-// Fix for default marker icons in React-Leaflet
-delete (L.Icon.Default.prototype as any)._getIconUrl;
-L.Icon.Default.mergeOptions({
-  iconRetinaUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon-2x.png',
-  iconUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon.png',
-  shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-shadow.png',
-});
+import { Star, MapPin } from 'lucide-react';
+import { useState } from 'react';
 
 interface MapViewProps {
   places: Place[];
   mood: MoodType;
 }
 
-// Custom marker icon based on mood
-const createMoodIcon = (mood: MoodType) => {
-  const config = getMoodConfig(mood);
-  return L.divIcon({
-    className: 'custom-marker',
-    html: `
-      <div style="
-        background: ${config.color};
-        width: 36px;
-        height: 36px;
-        border-radius: 50% 50% 50% 0;
-        transform: rotate(-45deg);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        box-shadow: 0 3px 10px rgba(0,0,0,0.3);
-        border: 3px solid white;
-      ">
-        <span style="transform: rotate(45deg); font-size: 16px;">${config.emoji}</span>
-      </div>
-    `,
-    iconSize: [36, 36],
-    iconAnchor: [18, 36],
-    popupAnchor: [0, -36],
-  });
-};
-
-// Component to recenter map when places change
-const MapUpdater = ({ places }: { places: Place[] }) => {
-  const map = useMap();
-  
-  useEffect(() => {
-    if (places.length > 0) {
-      const bounds = L.latLngBounds(places.map(p => [p.lat, p.lng]));
-      map.fitBounds(bounds, { padding: [50, 50] });
-    }
-  }, [places, map]);
-  
-  return null;
-};
-
 export const MapView = ({ places, mood }: MapViewProps) => {
-  const moodIcon = createMoodIcon(mood);
+  const config = getMoodConfig(mood);
+  const [selectedPlace, setSelectedPlace] = useState<Place | null>(null);
+
+  // Calculate position on map (simple projection for nearby places)
+  const getMarkerPosition = (place: Place) => {
+    const latDiff = place.lat - BANGALORE_CENTER.lat;
+    const lngDiff = place.lng - BANGALORE_CENTER.lng;
+    
+    // Scale to fit in container (approx 3km range)
+    const scale = 100;
+    const x = 50 + lngDiff * scale;
+    const y = 50 - latDiff * scale;
+    
+    return {
+      left: `${Math.min(95, Math.max(5, x))}%`,
+      top: `${Math.min(90, Math.max(10, y))}%`,
+    };
+  };
 
   return (
-    <div className="h-64 md:h-80 rounded-2xl overflow-hidden shadow-card animate-fade-up">
-      <MapContainer
-        center={[BANGALORE_CENTER.lat, BANGALORE_CENTER.lng]}
-        zoom={14}
-        style={{ height: '100%', width: '100%' }}
-        zoomControl={false}
-      >
-        <TileLayer
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-        />
-        <MapUpdater places={places} />
-        {places.map((place) => (
-          <Marker
+    <div className="relative h-64 md:h-80 rounded-2xl overflow-hidden shadow-card animate-fade-up bg-gradient-to-br from-slate-100 to-slate-200">
+      {/* Map background with grid */}
+      <div className="absolute inset-0">
+        {/* Simple map grid lines */}
+        <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(0,0,0,0.05)" strokeWidth="1"/>
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#grid)" />
+        </svg>
+        
+        {/* Center marker */}
+        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10">
+          <div className="w-4 h-4 rounded-full bg-blue-500/30 animate-pulse" />
+          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-blue-600" />
+        </div>
+        
+        {/* "You are here" label */}
+        <div className="absolute left-1/2 top-1/2 translate-x-2 -translate-y-1 text-xs font-medium text-muted-foreground whitespace-nowrap">
+          You are here
+        </div>
+      </div>
+      
+      {/* Place markers */}
+      {places.map((place, index) => {
+        const position = getMarkerPosition(place);
+        const isSelected = selectedPlace?.id === place.id;
+        
+        return (
+          <button
             key={place.id}
-            position={[place.lat, place.lng]}
-            icon={moodIcon}
+            className="absolute z-20 transition-all duration-200 hover:z-30 hover:scale-110"
+            style={{
+              ...position,
+              transform: 'translate(-50%, -100%)',
+              animationDelay: `${index * 0.05}s`,
+            }}
+            onClick={() => setSelectedPlace(isSelected ? null : place)}
           >
-            <Popup>
-              <div className="min-w-[180px]">
-                <img
-                  src={place.imageUrl}
-                  alt={place.name}
-                  className="w-full h-20 object-cover rounded-lg mb-2"
-                />
-                <h3 className="font-bold text-sm">{place.name}</h3>
-                <div className="flex items-center gap-1 mt-1">
-                  <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
-                  <span className="text-xs">{place.rating} • {place.distance} km</span>
-                </div>
+            <div
+              className="relative"
+              style={{
+                filter: isSelected ? 'drop-shadow(0 4px 12px rgba(0,0,0,0.3))' : 'drop-shadow(0 2px 4px rgba(0,0,0,0.2))',
+              }}
+            >
+              {/* Marker pin shape */}
+              <div
+                className="w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-bold"
+                style={{
+                  background: config.color,
+                  boxShadow: isSelected ? `0 0 0 3px white, 0 0 0 5px ${config.color}` : 'none',
+                }}
+              >
+                {config.emoji}
               </div>
-            </Popup>
-          </Marker>
-        ))}
-      </MapContainer>
+              {/* Pin point */}
+              <div
+                className="absolute left-1/2 -translate-x-1/2 w-0 h-0"
+                style={{
+                  borderLeft: '6px solid transparent',
+                  borderRight: '6px solid transparent',
+                  borderTop: `8px solid ${config.color}`,
+                }}
+              />
+            </div>
+          </button>
+        );
+      })}
+      
+      {/* Selected place popup */}
+      {selectedPlace && (
+        <div 
+          className="absolute bottom-4 left-4 right-4 bg-card rounded-xl p-3 shadow-lg animate-scale-in z-40"
+          onClick={() => setSelectedPlace(null)}
+        >
+          <div className="flex gap-3">
+            <img
+              src={selectedPlace.imageUrl}
+              alt={selectedPlace.name}
+              className="w-16 h-16 object-cover rounded-lg flex-shrink-0"
+            />
+            <div className="flex-1 min-w-0">
+              <h3 className="font-bold text-foreground truncate">{selectedPlace.name}</h3>
+              <div className="flex items-center gap-1 mt-1">
+                <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
+                <span className="text-xs text-muted-foreground">
+                  {selectedPlace.rating} • {selectedPlace.distance} km away
+                </span>
+              </div>
+              <div className="flex items-center gap-1 mt-1">
+                <MapPin className="w-3 h-3 text-muted-foreground" />
+                <span className={`text-xs font-medium ${selectedPlace.isOpen ? 'text-emerald-600' : 'text-red-500'}`}>
+                  {selectedPlace.isOpen ? 'Open now' : 'Closed'}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+      
+      {/* Map legend */}
+      <div className="absolute top-3 right-3 bg-card/90 backdrop-blur-sm rounded-lg px-3 py-2 shadow-sm">
+        <div className="flex items-center gap-2 text-xs text-muted-foreground">
+          <div 
+            className="w-3 h-3 rounded-full"
+            style={{ background: config.color }}
+          />
+          <span>{places.length} places</span>
+        </div>
+      </div>
     </div>
   );
 };

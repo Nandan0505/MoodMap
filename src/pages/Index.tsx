@@ -1,14 +1,31 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import { useState } from 'react';
+import { MoodSelector } from '@/components/MoodSelector';
+import { ResultsView } from '@/components/ResultsView';
+import { MoodType, mockPlaces, filterPlacesByMood } from '@/data/mockPlaces';
 
 const Index = () => {
-  return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
-      </div>
-    </div>
-  );
+  const [selectedMood, setSelectedMood] = useState<MoodType | null>(null);
+
+  const handleSelectMood = (mood: MoodType) => {
+    setSelectedMood(mood);
+  };
+
+  const handleBack = () => {
+    setSelectedMood(null);
+  };
+
+  if (selectedMood) {
+    const filteredPlaces = filterPlacesByMood(mockPlaces, selectedMood);
+    return (
+      <ResultsView
+        mood={selectedMood}
+        places={filteredPlaces}
+        onBack={handleBack}
+      />
+    );
+  }
+
+  return <MoodSelector onSelectMood={handleSelectMood} />;
 };
 
 export default Index;

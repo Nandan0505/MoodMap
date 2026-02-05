@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import { Place } from '@/data/mockPlaces';
 import { Star, Wifi, MapPin } from 'lucide-react';
 
@@ -36,11 +37,14 @@ export const PlaceCard = ({ place, index }: PlaceCardProps) => {
   };
 
   return (
-    <div
-      className="place-card flex gap-4 opacity-0 animate-fade-up"
-      style={{ animationDelay: `${index * 0.05}s`, animationFillMode: 'forwards' }}
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: index * 0.05, duration: 0.3 }}
+      whileHover={{ scale: 1.01, y: -2 }}
+      className="place-card flex gap-4"
     >
-      <div className="relative flex-shrink-0">
+      <div className="relative flex-shrink-0 border border-white/10 rounded-xl overflow-hidden">
         <img
           src={place.imageUrl}
           alt={place.name}
@@ -86,13 +90,13 @@ export const PlaceCard = ({ place, index }: PlaceCardProps) => {
           {place.tags.slice(0, 3).map((tag) => (
             <span
               key={tag}
-              className="px-2 py-0.5 bg-secondary text-secondary-foreground text-xs rounded-full"
+              className="px-2 py-0.5 bg-white/10 text-muted-foreground text-xs rounded-full"
             >
               {tag}
             </span>
           ))}
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 };

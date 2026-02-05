@@ -2,112 +2,75 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 
 @layer base {
   :root {
-    --background: 0 0% 98%;
-    --foreground: 220 20% 10%;
+    --background: 250 20% 3%;
+    --foreground: 0 0% 98%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 220 20% 10%;
+    --card: 250 15% 10%;
+    --card-foreground: 0 0% 98%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 220 20% 10%;
+    --popover: 250 15% 10%;
+    --popover-foreground: 0 0% 98%;
 
-    --primary: 220 80% 55%;
+    --primary: 263 70% 58%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 220 15% 94%;
-    --secondary-foreground: 220 20% 20%;
+    --secondary: 250 15% 15%;
+    --secondary-foreground: 0 0% 90%;
 
-    --muted: 220 15% 94%;
-    --muted-foreground: 220 10% 45%;
+    --muted: 250 15% 18%;
+    --muted-foreground: 250 10% 55%;
 
-    --accent: 220 15% 94%;
-    --accent-foreground: 220 20% 20%;
+    --accent: 263 70% 58%;
+    --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 220 15% 90%;
-    --input: 220 15% 90%;
-    --ring: 220 80% 55%;
+    --border: 250 15% 20%;
+    --input: 250 15% 20%;
+    --ring: 263 70% 58%;
 
     --radius: 1rem;
 
     /* Mood Colors */
-    --mood-work: 220 80% 55%;
-    --mood-work-light: 220 80% 95%;
-    --mood-date: 340 75% 55%;
-    --mood-date-light: 340 75% 95%;
-    --mood-quick: 30 90% 55%;
-    --mood-quick-light: 30 90% 95%;
-    --mood-budget: 145 65% 42%;
-    --mood-budget-light: 145 65% 95%;
+    --mood-work: 217 91% 60%;
+    --mood-work-light: 217 91% 90%;
+    --mood-date: 330 81% 60%;
+    --mood-date-light: 330 81% 90%;
+    --mood-quick: 38 92% 50%;
+    --mood-quick-light: 38 92% 90%;
+    --mood-budget: 158 64% 52%;
+    --mood-budget-light: 158 64% 90%;
 
     /* Gradients */
-    --gradient-work: linear-gradient(135deg, hsl(220 80% 55%) 0%, hsl(250 70% 60%) 100%);
-    --gradient-date: linear-gradient(135deg, hsl(340 75% 55%) 0%, hsl(320 70% 60%) 100%);
-    --gradient-quick: linear-gradient(135deg, hsl(30 90% 55%) 0%, hsl(45 85% 55%) 100%);
-    --gradient-budget: linear-gradient(135deg, hsl(145 65% 42%) 0%, hsl(160 60% 45%) 100%);
-    --gradient-hero: linear-gradient(135deg, hsl(220 80% 55%) 0%, hsl(340 75% 55%) 50%, hsl(30 90% 55%) 100%);
+    --gradient-work: linear-gradient(135deg, hsl(217 91% 60%) 0%, hsl(263 70% 58%) 100%);
+    --gradient-date: linear-gradient(135deg, hsl(330 81% 60%) 0%, hsl(280 70% 55%) 100%);
+    --gradient-quick: linear-gradient(135deg, hsl(38 92% 50%) 0%, hsl(25 95% 53%) 100%);
+    --gradient-budget: linear-gradient(135deg, hsl(158 64% 52%) 0%, hsl(180 60% 45%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(263 70% 58%) 0%, hsl(217 91% 60%) 100%);
+    --gradient-hero-animated: linear-gradient(135deg, hsl(263 70% 58%) 0%, hsl(217 91% 60%) 50%, hsl(330 81% 60%) 100%);
 
     /* Shadows */
-    --shadow-sm: 0 1px 2px 0 hsl(220 20% 10% / 0.05);
-    --shadow-md: 0 4px 6px -1px hsl(220 20% 10% / 0.1), 0 2px 4px -2px hsl(220 20% 10% / 0.1);
-    --shadow-lg: 0 10px 15px -3px hsl(220 20% 10% / 0.1), 0 4px 6px -4px hsl(220 20% 10% / 0.1);
-    --shadow-xl: 0 20px 25px -5px hsl(220 20% 10% / 0.1), 0 8px 10px -6px hsl(220 20% 10% / 0.1);
-    --shadow-card: 0 4px 20px -2px hsl(220 20% 10% / 0.08);
+    --shadow-sm: 0 1px 2px 0 hsl(0 0% 0% / 0.3);
+    --shadow-md: 0 4px 6px -1px hsl(0 0% 0% / 0.4), 0 2px 4px -2px hsl(0 0% 0% / 0.3);
+    --shadow-lg: 0 10px 15px -3px hsl(0 0% 0% / 0.4), 0 4px 6px -4px hsl(0 0% 0% / 0.3);
+    --shadow-xl: 0 20px 25px -5px hsl(0 0% 0% / 0.4), 0 8px 10px -6px hsl(0 0% 0% / 0.3);
+    --shadow-card: 0 4px 20px -2px hsl(0 0% 0% / 0.4);
     --shadow-mood: 0 8px 30px -4px;
+    --shadow-glow: 0 0 40px -10px;
 
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-
-  .dark {
-    --background: 220 20% 8%;
-    --foreground: 0 0% 98%;
-
-    --card: 220 20% 12%;
-    --card-foreground: 0 0% 98%;
-
-    --popover: 220 20% 12%;
-    --popover-foreground: 0 0% 98%;
-
-    --primary: 220 80% 60%;
-    --primary-foreground: 0 0% 100%;
-
-    --secondary: 220 15% 18%;
-    --secondary-foreground: 0 0% 90%;
-
-    --muted: 220 15% 18%;
-    --muted-foreground: 220 10% 55%;
-
-    --accent: 220 15% 18%;
-    --accent-foreground: 0 0% 90%;
-
-    --destructive: 0 62% 50%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 220 15% 20%;
-    --input: 220 15% 20%;
-    --ring: 220 80% 60%;
-
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-background: 250 20% 5%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 263 70% 58%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-accent: 250 15% 15%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 250 15% 20%;
+    --sidebar-ring: 263 70% 58%;
   }
 }
 
@@ -118,11 +81,20 @@
 
   body {
     @apply bg-background text-foreground font-sans antialiased;
-    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-family: 'Inter', sans-serif;
   }
 }
 
 @layer utilities {
+  /* Glassmorphism */
+  .glass {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10;
+  }
+  
+  .glass-card {
+    @apply bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl;
+  }
+
   /* Mood button styles */
   .mood-button {
     @apply relative overflow-hidden rounded-2xl p-6 transition-all duration-300 ease-out;
@@ -149,9 +121,36 @@
     box-shadow: var(--shadow-mood) hsl(var(--mood-budget) / 0.3);
   }
 
+  /* Mood cards (glassmorphism) */
+  .mood-card {
+    @apply relative overflow-hidden rounded-3xl p-6 transition-all duration-300 ease-out cursor-pointer;
+    @apply backdrop-blur-xl border border-white/20;
+    @apply hover:scale-[1.02] hover:-translate-y-1 active:scale-[0.98];
+  }
+
+  .mood-card-work {
+    background: linear-gradient(135deg, hsl(217 91% 60% / 0.8) 0%, hsl(263 70% 58% / 0.8) 100%);
+    box-shadow: var(--shadow-glow) hsl(217 91% 60% / 0.4);
+  }
+
+  .mood-card-date {
+    background: linear-gradient(135deg, hsl(330 81% 60% / 0.8) 0%, hsl(280 70% 55% / 0.8) 100%);
+    box-shadow: var(--shadow-glow) hsl(330 81% 60% / 0.4);
+  }
+
+  .mood-card-quick {
+    background: linear-gradient(135deg, hsl(38 92% 50% / 0.8) 0%, hsl(25 95% 53% / 0.8) 100%);
+    box-shadow: var(--shadow-glow) hsl(38 92% 50% / 0.4);
+  }
+
+  .mood-card-budget {
+    background: linear-gradient(135deg, hsl(158 64% 52% / 0.8) 0%, hsl(180 60% 45% / 0.8) 100%);
+    box-shadow: var(--shadow-glow) hsl(158 64% 52% / 0.4);
+  }
+
   /* Place card styles */
   .place-card {
-    @apply bg-card rounded-2xl p-4 transition-all duration-200;
+    @apply bg-card/80 backdrop-blur-lg rounded-2xl p-4 transition-all duration-200 border border-white/10;
     box-shadow: var(--shadow-card);
   }
 
@@ -230,17 +229,10 @@
   .stagger-4 { animation-delay: 0.2s; }
 }
 
-/* Leaflet overrides */
-.leaflet-container {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  border-radius: 1rem;
-}
-
-.leaflet-popup-content-wrapper {
-  border-radius: 0.75rem;
-  box-shadow: var(--shadow-lg);
-}
-
-.leaflet-popup-content {
-  margin: 0.75rem;
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, hsl(263 70% 65%) 0%, hsl(217 91% 65%) 50%, hsl(330 81% 65%) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }

@@ -1,5 +1,4 @@
  import { motion } from 'framer-motion';
- import { MapPin } from 'lucide-react';
  import { Button } from './ui/button';
  
  interface LandingPageProps {
@@ -68,19 +67,78 @@
              className="relative"
            >
              {/* Glow effect behind icon */}
-             <div className="absolute inset-0 bg-primary/40 blur-2xl rounded-full scale-150" />
+            <motion.div 
+              className="absolute inset-0 bg-gradient-to-br from-primary/50 to-mood-date/40 blur-3xl rounded-full scale-[2]"
+              animate={{ 
+                scale: [2, 2.3, 2],
+                opacity: [0.5, 0.8, 0.5]
+              }}
+              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+            />
              
-             {/* Icon container */}
-             <div className="relative glass-card w-28 h-28 md:w-36 md:h-36 flex items-center justify-center">
-               <div className="relative">
-                 <MapPin className="w-14 h-14 md:w-20 md:h-20 text-primary" strokeWidth={1.5} />
-                 <motion.span
-                   className="absolute -bottom-1 -right-1 text-2xl md:text-3xl"
-                   animate={{ rotate: [0, 10, -10, 0] }}
-                   transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+            {/* Logo container */}
+            <div className="relative w-32 h-32 md:w-40 md:h-40 flex items-center justify-center">
+              {/* Outer ring */}
+              <motion.div
+                className="absolute inset-0 rounded-full border-2 border-primary/30"
+                animate={{ rotate: 360 }}
+                transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+              />
+              
+              {/* Inner glowing circle */}
+              <div className="absolute inset-3 md:inset-4 rounded-full bg-gradient-to-br from-primary/20 to-mood-date/20 backdrop-blur-xl border border-white/20" />
+              
+              {/* Map pin with integrated mood face */}
+              <div className="relative z-10">
+                {/* Custom map pin SVG */}
+                <svg 
+                  viewBox="0 0 64 80" 
+                  className="w-16 h-20 md:w-20 md:h-24"
+                  fill="none"
                  >
-                   😊
-                 </motion.span>
+                  {/* Pin body gradient */}
+                  <defs>
+                    <linearGradient id="pinGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stopColor="hsl(263, 70%, 58%)" />
+                      <stop offset="100%" stopColor="hsl(217, 91%, 60%)" />
+                    </linearGradient>
+                  </defs>
+                  
+                  {/* Pin shape */}
+                  <path 
+                    d="M32 0C14.327 0 0 14.327 0 32c0 24 32 48 32 48s32-24 32-48C64 14.327 49.673 0 32 0z" 
+                    fill="url(#pinGradient)"
+                  />
+                  
+                  {/* Inner circle (face background) */}
+                  <circle cx="32" cy="28" r="18" fill="hsl(250, 20%, 8%)" />
+                  
+                  {/* Happy face */}
+                  {/* Eyes */}
+                  <circle cx="24" cy="24" r="3" fill="hsl(263, 70%, 58%)" />
+                  <circle cx="40" cy="24" r="3" fill="hsl(263, 70%, 58%)" />
+                  
+                  {/* Smile */}
+                  <path 
+                    d="M22 32 Q32 42 42 32" 
+                    stroke="hsl(263, 70%, 58%)" 
+                    strokeWidth="3" 
+                    strokeLinecap="round"
+                    fill="none"
+                  />
+                </svg>
+                
+                {/* Sparkle effects */}
+                <motion.div
+                  className="absolute -top-1 -right-1 text-lg"
+                  animate={{ 
+                    scale: [1, 1.3, 1],
+                    opacity: [0.7, 1, 0.7]
+                  }}
+                  transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                >
+                  ✨
+                </motion.div>
                </div>
              </div>
            </motion.div>
@@ -93,7 +151,7 @@
            transition={{ duration: 0.6, delay: 0.2 }}
            className="text-5xl md:text-7xl font-black tracking-tight mb-4"
          >
-           <span className="gradient-text">MoodSpot</span>
+          <span className="gradient-text">MoodMap</span>
          </motion.h1>
  
          {/* Tagline */}
@@ -141,7 +199,7 @@
            transition={{ duration: 0.6, delay: 0.8 }}
            className="absolute bottom-8 text-sm text-muted-foreground/60 flex items-center gap-2"
          >
-           <MapPin className="w-4 h-4" />
+          <span>📍</span>
            Discover places based on how you feel
          </motion.p>
        </div>

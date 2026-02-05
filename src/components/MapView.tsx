@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import { Place, BANGALORE_CENTER, MoodType, getMoodConfig } from '@/data/mockPlaces';
 import { Star, MapPin } from 'lucide-react';
 import { useState } from 'react';
@@ -28,14 +29,19 @@ export const MapView = ({ places, mood }: MapViewProps) => {
   };
 
   return (
-    <div className="relative h-64 md:h-80 rounded-2xl overflow-hidden shadow-card animate-fade-up bg-gradient-to-br from-slate-100 to-slate-200">
+    <motion.div
+      initial={{ opacity: 0, scale: 0.95 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ duration: 0.4 }}
+      className="relative h-64 md:h-80 rounded-2xl overflow-hidden glass-card border-white/10 bg-gradient-to-br from-primary/5 to-mood-work/10"
+    >
       {/* Map background with grid */}
       <div className="absolute inset-0">
         {/* Simple map grid lines */}
         <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(0,0,0,0.05)" strokeWidth="1"/>
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.1)" strokeWidth="1"/>
             </pattern>
           </defs>
           <rect width="100%" height="100%" fill="url(#grid)" />
@@ -43,8 +49,8 @@ export const MapView = ({ places, mood }: MapViewProps) => {
         
         {/* Center marker */}
         <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10">
-          <div className="w-4 h-4 rounded-full bg-blue-500/30 animate-pulse" />
-          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-blue-600" />
+          <div className="w-4 h-4 rounded-full bg-primary/30 animate-pulse" />
+          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-primary" />
         </div>
         
         {/* "You are here" label */}
@@ -59,9 +65,13 @@ export const MapView = ({ places, mood }: MapViewProps) => {
         const isSelected = selectedPlace?.id === place.id;
         
         return (
-          <button
+          <motion.button
             key={place.id}
-            className="absolute z-20 transition-all duration-200 hover:z-30 hover:scale-110"
+            initial={{ scale: 0, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ delay: index * 0.05, type: "spring" }}
+            whileHover={{ scale: 1.2 }}
+            className="absolute z-20 transition-all duration-200 hover:z-30"
             style={{
               ...position,
               transform: 'translate(-50%, -100%)',
@@ -80,7 +90,7 @@ export const MapView = ({ places, mood }: MapViewProps) => {
                 className="w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-bold"
                 style={{
                   background: config.color,
-                  boxShadow: isSelected ? `0 0 0 3px white, 0 0 0 5px ${config.color}` : 'none',
+                  boxShadow: isSelected ? `0 0 0 3px rgba(255,255,255,0.5), 0 0 0 5px ${config.color}` : 'none',
                 }}
               >
                 {config.emoji}
@@ -95,14 +105,16 @@ export const MapView = ({ places, mood }: MapViewProps) => {
                 }}
               />
             </div>
-          </button>
+          </motion.button>
         );
       })}
       
       {/* Selected place popup */}
       {selectedPlace && (
-        <div 
-          className="absolute bottom-4 left-4 right-4 bg-card rounded-xl p-3 shadow-lg animate-scale-in z-40"
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="absolute bottom-4 left-4 right-4 glass-card p-3 shadow-lg z-40"
           onClick={() => setSelectedPlace(null)}
         >
           <div className="flex gap-3">
@@ -121,17 +133,17 @@ export const MapView = ({ places, mood }: MapViewProps) => {
               </div>
               <div className="flex items-center gap-1 mt-1">
                 <MapPin className="w-3 h-3 text-muted-foreground" />
-                <span className={`text-xs font-medium ${selectedPlace.isOpen ? 'text-emerald-600' : 'text-red-500'}`}>
+                <span className={`text-xs font-medium ${selectedPlace.isOpen ? 'text-mood-budget' : 'text-destructive'}`}>
                   {selectedPlace.isOpen ? 'Open now' : 'Closed'}
                 </span>
               </div>
             </div>
           </div>
-        </div>
+        </motion.div>
       )}
       
       {/* Map legend */}
-      <div className="absolute top-3 right-3 bg-card/90 backdrop-blur-sm rounded-lg px-3 py-2 shadow-sm">
+      <div className="absolute top-3 right-3 glass-card px-3 py-2 shadow-sm">
         <div className="flex items-center gap-2 text-xs text-muted-foreground">
           <div 
             className="w-3 h-3 rounded-full"
@@ -140,6 +152,6 @@ export const MapView = ({ places, mood }: MapViewProps) => {
           <span>{places.length} places</span>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 };

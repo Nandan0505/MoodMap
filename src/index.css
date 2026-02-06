@@ -6,71 +6,71 @@
 
 @layer base {
   :root {
-    --background: 250 20% 3%;
-    --foreground: 0 0% 98%;
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
 
-    --card: 250 15% 10%;
-    --card-foreground: 0 0% 98%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
 
-    --popover: 250 15% 10%;
-    --popover-foreground: 0 0% 98%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
 
-    --primary: 263 70% 58%;
+    --primary: 280 85% 65%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 250 15% 15%;
-    --secondary-foreground: 0 0% 90%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
 
-    --muted: 250 15% 18%;
-    --muted-foreground: 250 10% 55%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
 
-    --accent: 263 70% 58%;
+    --accent: 280 85% 65%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 250 15% 20%;
-    --input: 250 15% 20%;
-    --ring: 263 70% 58%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 280 85% 65%;
 
     --radius: 1rem;
 
-    /* Mood Colors */
-    --mood-work: 217 91% 60%;
-    --mood-work-light: 217 91% 90%;
-    --mood-date: 330 81% 60%;
-    --mood-date-light: 330 81% 90%;
-    --mood-quick: 38 92% 50%;
-    --mood-quick-light: 38 92% 90%;
-    --mood-budget: 158 64% 52%;
-    --mood-budget-light: 158 64% 90%;
+    /* Mood Colors - Bright & Friendly */
+    --mood-work: 220 90% 56%;
+    --mood-work-light: 220 90% 95%;
+    --mood-date: 340 82% 62%;
+    --mood-date-light: 340 82% 95%;
+    --mood-quick: 32 95% 55%;
+    --mood-quick-light: 32 95% 95%;
+    --mood-budget: 152 76% 48%;
+    --mood-budget-light: 152 76% 95%;
 
-    /* Gradients */
-    --gradient-work: linear-gradient(135deg, hsl(217 91% 60%) 0%, hsl(263 70% 58%) 100%);
-    --gradient-date: linear-gradient(135deg, hsl(330 81% 60%) 0%, hsl(280 70% 55%) 100%);
-    --gradient-quick: linear-gradient(135deg, hsl(38 92% 50%) 0%, hsl(25 95% 53%) 100%);
-    --gradient-budget: linear-gradient(135deg, hsl(158 64% 52%) 0%, hsl(180 60% 45%) 100%);
-    --gradient-hero: linear-gradient(135deg, hsl(263 70% 58%) 0%, hsl(217 91% 60%) 100%);
-    --gradient-hero-animated: linear-gradient(135deg, hsl(263 70% 58%) 0%, hsl(217 91% 60%) 50%, hsl(330 81% 60%) 100%);
+    /* Gradients - Softer & More Inviting */
+    --gradient-work: linear-gradient(135deg, hsl(220 90% 56%) 0%, hsl(250 80% 65%) 100%);
+    --gradient-date: linear-gradient(135deg, hsl(340 82% 62%) 0%, hsl(320 75% 58%) 100%);
+    --gradient-quick: linear-gradient(135deg, hsl(32 95% 55%) 0%, hsl(20 95% 58%) 100%);
+    --gradient-budget: linear-gradient(135deg, hsl(152 76% 48%) 0%, hsl(170 70% 50%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(280 85% 65%) 0%, hsl(220 90% 60%) 100%);
+    --gradient-hero-animated: linear-gradient(135deg, hsl(280 85% 70%) 0%, hsl(220 90% 65%) 50%, hsl(340 82% 65%) 100%);
 
-    /* Shadows */
-    --shadow-sm: 0 1px 2px 0 hsl(0 0% 0% / 0.3);
-    --shadow-md: 0 4px 6px -1px hsl(0 0% 0% / 0.4), 0 2px 4px -2px hsl(0 0% 0% / 0.3);
-    --shadow-lg: 0 10px 15px -3px hsl(0 0% 0% / 0.4), 0 4px 6px -4px hsl(0 0% 0% / 0.3);
-    --shadow-xl: 0 20px 25px -5px hsl(0 0% 0% / 0.4), 0 8px 10px -6px hsl(0 0% 0% / 0.3);
-    --shadow-card: 0 4px 20px -2px hsl(0 0% 0% / 0.4);
+    /* Shadows - Softer for light theme */
+    --shadow-sm: 0 1px 2px 0 hsl(0 0% 0% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(0 0% 0% / 0.1), 0 2px 4px -2px hsl(0 0% 0% / 0.05);
+    --shadow-lg: 0 10px 15px -3px hsl(0 0% 0% / 0.1), 0 4px 6px -4px hsl(0 0% 0% / 0.05);
+    --shadow-xl: 0 20px 25px -5px hsl(0 0% 0% / 0.1), 0 8px 10px -6px hsl(0 0% 0% / 0.05);
+    --shadow-card: 0 4px 20px -2px hsl(0 0% 0% / 0.08);
     --shadow-mood: 0 8px 30px -4px;
     --shadow-glow: 0 0 40px -10px;
 
-    --sidebar-background: 250 20% 5%;
-    --sidebar-foreground: 0 0% 98%;
-    --sidebar-primary: 263 70% 58%;
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 222 47% 11%;
+    --sidebar-primary: 280 85% 65%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 250 15% 15%;
-    --sidebar-accent-foreground: 0 0% 98%;
-    --sidebar-border: 250 15% 20%;
-    --sidebar-ring: 263 70% 58%;
+    --sidebar-accent: 210 40% 96%;
+    --sidebar-accent-foreground: 222 47% 11%;
+    --sidebar-border: 214 32% 91%;
+    --sidebar-ring: 280 85% 65%;
   }
 }
 
@@ -86,13 +86,13 @@
 }
 
 @layer utilities {
-  /* Glassmorphism */
+  /* Glassmorphism - Light theme */
   .glass {
-    @apply bg-white/5 backdrop-blur-xl border border-white/10;
+    @apply bg-white/70 backdrop-blur-xl border border-white/50 shadow-lg;
   }
   
   .glass-card {
-    @apply bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl;
+    @apply bg-white/80 backdrop-blur-xl border border-white/60 rounded-2xl shadow-md;
   }
 
   /* Mood button styles */
@@ -121,36 +121,36 @@
     box-shadow: var(--shadow-mood) hsl(var(--mood-budget) / 0.3);
   }
 
-  /* Mood cards (glassmorphism) */
+  /* Mood cards (glassmorphism) - Bright & Friendly */
   .mood-card {
     @apply relative overflow-hidden rounded-3xl p-6 transition-all duration-300 ease-out cursor-pointer;
-    @apply backdrop-blur-xl border border-white/20;
+    @apply backdrop-blur-xl border border-white/40 shadow-lg;
     @apply hover:scale-[1.02] hover:-translate-y-1 active:scale-[0.98];
   }
 
   .mood-card-work {
-    background: linear-gradient(135deg, hsl(217 91% 60% / 0.8) 0%, hsl(263 70% 58% / 0.8) 100%);
-    box-shadow: var(--shadow-glow) hsl(217 91% 60% / 0.4);
+    background: linear-gradient(135deg, hsl(220 90% 56%) 0%, hsl(250 80% 65%) 100%);
+    box-shadow: 0 8px 32px -4px hsl(220 90% 56% / 0.35);
   }
 
   .mood-card-date {
-    background: linear-gradient(135deg, hsl(330 81% 60% / 0.8) 0%, hsl(280 70% 55% / 0.8) 100%);
-    box-shadow: var(--shadow-glow) hsl(330 81% 60% / 0.4);
+    background: linear-gradient(135deg, hsl(340 82% 62%) 0%, hsl(320 75% 58%) 100%);
+    box-shadow: 0 8px 32px -4px hsl(340 82% 62% / 0.35);
   }
 
   .mood-card-quick {
-    background: linear-gradient(135deg, hsl(38 92% 50% / 0.8) 0%, hsl(25 95% 53% / 0.8) 100%);
-    box-shadow: var(--shadow-glow) hsl(38 92% 50% / 0.4);
+    background: linear-gradient(135deg, hsl(32 95% 55%) 0%, hsl(20 95% 58%) 100%);
+    box-shadow: 0 8px 32px -4px hsl(32 95% 55% / 0.35);
   }
 
   .mood-card-budget {
-    background: linear-gradient(135deg, hsl(158 64% 52% / 0.8) 0%, hsl(180 60% 45% / 0.8) 100%);
-    box-shadow: var(--shadow-glow) hsl(158 64% 52% / 0.4);
+    background: linear-gradient(135deg, hsl(152 76% 48%) 0%, hsl(170 70% 50%) 100%);
+    box-shadow: 0 8px 32px -4px hsl(152 76% 48% / 0.35);
   }
 
   /* Place card styles */
   .place-card {
-    @apply bg-card/80 backdrop-blur-lg rounded-2xl p-4 transition-all duration-200 border border-white/10;
+    @apply bg-card backdrop-blur-lg rounded-2xl p-4 transition-all duration-200 border border-border;
     box-shadow: var(--shadow-card);
   }
 
@@ -229,9 +229,9 @@
   .stagger-4 { animation-delay: 0.2s; }
 }
 
-/* Gradient text */
+/* Gradient text - Brighter & Friendlier */
 .gradient-text {
-  background: linear-gradient(135deg, hsl(263 70% 65%) 0%, hsl(217 91% 65%) 50%, hsl(330 81% 65%) 100%);
+  background: linear-gradient(135deg, hsl(280 85% 55%) 0%, hsl(220 90% 50%) 50%, hsl(340 82% 55%) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;

@@ -1,7 +1,8 @@
 import { motion } from 'framer-motion';
-import { MoodType, getMoodConfig } from '@/data/mockPlaces';
+import { MoodType } from '@/data/mockPlaces';
 import { ArrowLeft, MapPin } from 'lucide-react';
 import { Button } from './ui/button';
+import { MoodCard } from './MoodCard';
 
 interface MoodSelectorProps {
   onSelectMood: (mood: MoodType) => void;
@@ -16,19 +17,6 @@ const containerVariants = {
     opacity: 1,
     transition: {
       staggerChildren: 0.1,
-    },
-  },
-};
-
-const cardVariants = {
-  hidden: { opacity: 0, y: 20, scale: 0.9 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: {
-      duration: 0.4,
-      ease: "easeOut" as const,
     },
   },
 };
@@ -93,33 +81,9 @@ export const MoodSelector = ({ onSelectMood, onBack }: MoodSelectorProps) => {
           className="flex-1 flex items-center justify-center"
         >
           <div className="grid grid-cols-2 gap-4 md:gap-6 w-full max-w-xl">
-            {moods.map((mood) => {
-              const config = getMoodConfig(mood);
-              return (
-                <motion.button
-                  key={mood}
-                  variants={cardVariants}
-                  whileHover={{ scale: 1.03, y: -4 }}
-                  whileTap={{ scale: 0.98 }}
-                  onClick={() => onSelectMood(mood)}
-                  className={`mood-card mood-card-${mood} text-white min-h-[160px] md:min-h-[180px]`}
-                >
-                  <div className="flex flex-col items-center text-center gap-3">
-                    <motion.span
-                      className="text-4xl md:text-5xl"
-                      animate={{ y: [0, -5, 0] }}
-                      transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-                    >
-                      {config.emoji}
-                    </motion.span>
-                    <div>
-                      <span className="text-lg md:text-xl font-bold block">{config.label}</span>
-                      <span className="text-xs md:text-sm text-white/80">{config.description}</span>
-                    </div>
-                  </div>
-                </motion.button>
-              );
-            })}
+            {moods.map((mood) => (
+              <MoodCard key={mood} mood={mood} onSelect={onSelectMood} />
+            ))}
           </div>
         </motion.div>
         

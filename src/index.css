@@ -123,9 +123,8 @@
 
   /* Mood cards (glassmorphism) - Bright & Friendly */
   .mood-card {
-    @apply relative overflow-hidden rounded-3xl p-6 transition-all duration-300 ease-out cursor-pointer;
+    @apply relative overflow-hidden rounded-3xl p-6 cursor-pointer;
     @apply backdrop-blur-xl border border-white/40 shadow-lg;
-    @apply hover:scale-[1.02] hover:-translate-y-1 active:scale-[0.98];
   }
 
   .mood-card-work {
@@ -146,6 +145,11 @@
   .mood-card-budget {
     background: linear-gradient(135deg, hsl(152 76% 48%) 0%, hsl(170 70% 50%) 100%);
     box-shadow: 0 8px 32px -4px hsl(152 76% 48% / 0.35);
+  }
+
+  /* 3D perspective for card flip */
+  .perspective-1000 {
+    perspective: 1000px;
   }
 
   /* Place card styles */
